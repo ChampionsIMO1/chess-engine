@@ -12,8 +12,16 @@ def create_board():
     return board
 
 def print_board(board):
-    for row in board:
-        print(" ".join(row))
+    for i, row in enumerate(board):
+        row_number = 8-i
+        printed_row = []
+        for piece in row:
+            if piece == " ":
+                printed_row.append(". ")
+            else:
+                printed_row.append(piece)
+        print(row_number, " ".join(printed_row))
+    print("  a  b  c  d  e  f  g  h")
 
 board = create_board()
 print_board(board)
